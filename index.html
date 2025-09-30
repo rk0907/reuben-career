@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Career Roadmap for Reuben Pra-Obeng</title>
+    <!-- Google Fonts for Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background: #1a1a1a; /* Dark background for a strong vibe */
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            overflow-y: auto;
+            color: #ffffff;
+        }
+        .heading {
+            text-align: center;
+            font-size: 40px;
+            font-family: 'Roboto', sans-serif;
+            color: #d4a017; /* Gold for leadership */
+            font-weight: 700;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+            animation: slideIn 1s ease-out;
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .motivational-quote {
+            text-align: center;
+            font-size: 18px;
+            color: #d4a017;
+            margin-bottom: 20px;
+            font-family: 'Roboto', sans-serif;
+            max-width: 600px;
+            animation: fadeIn 1s ease 0.5s both;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .roadmap {
+            width: 800px;
+            min-height: 1100px;
+            background: #2d2d2d; /* Steel gray background */
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            position: relative;
+        }
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #4a4a4a;
+            border-radius: 5px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: #d4a017;
+            width: 0%;
+            transition: width 0.5s ease;
+            border-radius: 5px;
+        }
+        .phase {
+            width: 90%;
+            margin: 0 auto 50px;
+            padding: 20px;
+            background: #3a3a3a;
+            border-left: 5px solid #d4a017;
+            border-radius: 5px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            cursor: pointer;
+        }
+        .phase:hover {
+            transform: translateX(10px);
+            box-shadow: 0 8px 25px rgba(212, 160, 23, 0.3);
+        }
+        .icon {
+            font-size: 32px;
+            color: #d4a017;
+            margin-right: 15px;
+            transition: transform 0.3s ease;
+        }
+        .phase:hover .icon { transform: scale(1.2); }
+        .phase-content {
+            display: inline-block;
+            vertical-align: top;
+        }
+        h3 {
+            margin: 0 0 10px;
+            font-size: 24px;
+            color: #ffffff;
+            font-weight: 700;
+            font-family: 'Roboto', sans-serif;
+        }
+        p {
+            margin: 0 0 5px;
+            font-size: 14px;
+            color: #cccccc;
+            line-height: 1.5;
+        }
+        p em { color: #d4a017; font-style: normal; font-weight: 600; }
+        /* Popup Styling */
+        .popup {
+            display: none;
+            position: fixed;
+            width: 450px;
+            background: #3a3a3a;
+            border: 2px solid #d4a017;
+            border-radius: 5px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            padding: 20px;
+            z-index: 3;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #ffffff;
+            font-family: 'Open Sans', sans-serif;
+            animation: popupSlide 0.5s ease;
+        }
+        @keyframes popupSlide {
+            from { opacity: 0; transform: translate(-50%, -60%); }
+            to { opacity: 1; transform: translate(-50%, -50%); }
+        }
+        .popup.active { display: block; }
+        .popup-content {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        .popup h4 {
+            margin: 0 0 15px;
+            font-size: 20px;
+            color: #d4a017;
+            font-family: 'Roboto', sans-serif;
+            text-align: center;
+        }
+        .popup ul {
+            list-style: none;
+            padding: 0;
+        }
+        .popup ul li {
+            margin-bottom: 10px;
+            font-size: 14px;
+            padding: 8px 12px;
+            background: #4a4a4a;
+            border-left: 4px solid #d4a017;
+            transition: background 0.3s ease;
+        }
+        .popup ul li:hover { background: #5a5a5a; }
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 20px;
+            cursor: pointer;
+            color: #d4a017;
+        }
+        .close-btn:hover { color: #ffffff; }
+        /* Responsive Design */
+        @media (max-width: 800px) {
+            .roadmap { width: 95%; padding: 20px; }
+            .phase { padding: 15px; margin-bottom: 30px; }
+            .heading { font-size: 32px; }
+            .popup { width: 90%; }
+        }
+    </style>
+</head>
+<body>
+    <h1 class="heading">My Career Roadmap for Reuben Pra-Obeng</h1>
+    <p class="motivational-quote">"Conquer your future with relentless determination. – Reuben Pra-Obeng"</p>
+    <div class="roadmap">
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <!-- Phase 1 -->
+        <div class="phase" onclick="togglePopup('popup1')" onmouseover="togglePopup('popup1')" onmouseout="hidePopup('popup1')">
+            <div class="icon"><i class="fas fa-user-tie"></i></div>
+            <div class="phase-content">
+                <h3>Phase 1: Foundation (2025-2027)</h3>
+                <p>Entry-Level Engineer at Quantum Group</p>
+                <p><em>Optional Law Exploration</em></p>
+            </div>
+            <div id="popup1" class="popup">
+                <span class="close-btn" onclick="closePopup('popup1')">×</span>
+                <div class="popup-content">
+                    <h4>Actionable Steps</h4>
+                    <ul>
+                        <li>Apply to Quantum today via quantumgroupgh.com/careers.</li>
+                        <li>Schedule IELTS/DAAD by Oct 15, 2025.</li>
+                        <li>Enroll in Coursera energy courses (free audit).</li>
+                        <li>Join SPE Ghana by Nov 2025; attend CBOD event.</li>
+                        <li><em>Start free law MOOCs (e.g., edX "Introduction to Law").</em></li>
+                        <li>Contingency: Apply to GOIL if no Quantum offer by Jan 2026.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <!-- Phase 2 -->
+        <div class="phase" onclick="togglePopup('popup2')" onmouseover="togglePopup('popup2')" onmouseout="hidePopup('popup2')">
+            <div class="icon"><i class="fas fa-graduation-cap"></i></div>
+            <div class="phase-content">
+                <h3>Phase 2: MSc in Germany (2028-2030)</h3>
+                <p>Specialization in Sustainable Energy</p>
+                <p><em>Integrate Law-Policy Insights</em></p>
+            </div>
+            <div id="popup2" class="popup">
+                <span class="close-btn" onclick="closePopup('popup2')">×</span>
+                <div class="popup-content">
+                    <h4>Actionable Steps</h4>
+                    <ul>
+                        <li>Enroll in MSc (e.g., RWTH) by Jan 2028.</li>
+                        <li>Start thesis on energy policy with legal aspects.</li>
+                        <li>Apply for DAAD funding (secured in 2026).</li>
+                        <li>Secure 6-month internship (e.g., Siemens) by mid-2029.</li>
+                        <li><em>Take free international law course (Coursera).</em></li>
+                        <li>Contingency: Defer to 2029 or pivot to KNUST MSc.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <!-- Phase 3 -->
+        <div class="phase" onclick="togglePopup('popup3')" onmouseover="togglePopup('popup3')" onmouseout="hidePopup('popup3')">
+            <div class="icon"><i class="fas fa-chart-line"></i></div>
+            <div class="phase-content">
+                <h3>Phase 3: Transition (2031-2038)</h3>
+                <p>Policy Analyst at Quantum or Ministry</p>
+                <p><em>Optional Funded LLB in Energy Law</em></p>
+            </div>
+            <div id="popup3" class="popup">
+                <span class="close-btn" onclick="closePopup('popup3')">×</span>
+                <div class="popup-content">
+                    <h4>Actionable Steps</h4>
+                    <ul>
+                        <li>Return to Quantum/GNPC by Jan 2031.</li>
+                        <li>Complete PMP certification by 2032.</li>
+                        <li>Collaborate with ACEP for policy papers by 2033.</li>
+                        <li><em>Apply to UG/KNUST LLB (entrance exam 2032); seek funding.</em></li>
+                        <li><em>Part-time at Quantum for living costs if pursuing law.</em></li>
+                        <li>Contingency: Freelance if no role; extend Germany visa.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <!-- Phase 4 -->
+        <div class="phase" onclick="togglePopup('popup4')" onmouseover="togglePopup('popup4')" onmouseout="hidePopup('popup4')">
+            <div class="icon"><i class="fas fa-crown"></i></div>
+            <div class="phase-content">
+                <h3>Phase 4: Expert Leadership (2039+)</h3>
+                <p>Senior Policy Expert or Director</p>
+                <p><em>Leverage Law for Strategic Advantage</em></p>
+            </div>
+            <div id="popup4" class="popup">
+                <span class="close-btn" onclick="closePopup('popup4')">×</span>
+                <div class="popup-content">
+                    <h4>Actionable Steps</h4>
+                    <ul>
+                        <li>Apply for director roles at Energy Commission by 2037.</li>
+                        <li>Advocate for reforms via PC/SSB by 2038.</li>
+                        <li>Enroll in executive program (e.g., Harvard online) by 2039.</li>
+                        <li><em>Pursue LLM in energy law (abroad) by 2042 if law pursued.</em></li>
+                        <li>Consult for IFC/World Bank by 2040.</li>
+                        <li>Contingency: Pivot to renewables law if sector shifts.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Progress Bar (20% for Phase 1 start on Sep 30, 2025)
+        document.addEventListener('DOMContentLoaded', () => {
+            const progressFill = document.getElementById('progressFill');
+            progressFill.style.width = '20%'; // Update as phases complete
+        });
+
+        function togglePopup(popupId) {
+            const popup = document.getElementById(popupId);
+            popup.classList.toggle('active');
+        }
+        function hidePopup(popupId) {
+            const popup = document.getElementById(popupId);
+            if (!popup.classList.contains('clicked')) {
+                popup.classList.remove('active');
+            }
+        }
+        function closePopup(popupId) {
+            const popup = document.getElementById(popupId);
+            popup.classList.remove('active');
+            popup.classList.remove('clicked');
+        }
+        document.querySelectorAll('.phase').forEach(phase => {
+            phase.addEventListener('click', function(e) {
+                const popup = this.querySelector('.popup');
+                if (popup.classList.contains('active')) {
+                    popup.classList.add('clicked');
+                } else {
+                    popup.classList.add('clicked');
+                    togglePopup(popup.id);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
